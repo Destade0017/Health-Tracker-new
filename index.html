@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthTracker - Your Personal Health Dashboard</title>
+    <link href="./styles.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 HealthTracker</h1>
+            <p>Your personal health and wellness companion</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('dashboard')">📊 Dashboard</button>
+            <button class="tab-btn" onclick="showTab('exercise')">💪 Exercise</button>
+            <button class="tab-btn" onclick="showTab('nutrition')">🥗 Nutrition</button>
+            <button class="tab-btn" onclick="showTab('water')">💧 Water</button>
+            <button class="tab-btn" onclick="showTab('health')">❤️ Health Metrics</button>
+            <button class="tab-btn" onclick="showTab('tips')">💡 Tips</button>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🏃‍♂️</div>
+                    <div class="stat-value" id="totalExercises">0</div>
+                    <div class="stat-label">Exercises Logged</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🍎</div>
+                    <div class="stat-value" id="totalMeals">0</div>
+                    <div class="stat-label">Meals Tracked</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💧</div>
+                    <div class="stat-value" id="waterGlasses">0</div>
+                    <div class="stat-label">Glasses of Water</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-value" id="bmiValue">--</div>
+                    <div class="stat-label">Current BMI</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📅 Today's Goals</h2>
+                <div style="margin-top: 20px;">
+                    <div style="margin-bottom: 20px;">
+                        <strong>Exercise Goal: 30 minutes</strong>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="exerciseProgress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <strong>Water Goal: 8 glasses</strong>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="waterProgress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <strong>Meals Goal: 3 meals</strong>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="mealProgress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exercise Tab -->
+        <div id="exercise" class="tab-content">
+            <div class="two-column">
+                <div class="card">
+                    <h2>💪 Log Exercise</h2>
+                    <form id="exerciseForm">
+                        <div class="form-group">
+                            <label for="exerciseType">Exercise Type</label>
+                            <select id="exerciseType" required>
+                                <option value="">Select Exercise</option>
+                                <option value="Running">🏃‍♂️ Running</option>
+                                <option value="Walking">🚶‍♂️ Walking</option>
+                                <option value="Cycling">🚴‍♂️ Cycling</option>
+                                <option value="Swimming">🏊‍♂️ Swimming</option>
+                                <option value="Gym">🏋️‍♂️ Gym Workout</option>
+                                <option value="Yoga">🧘‍♀️ Yoga</option>
+                                <option value="Dancing">💃 Dancing</option>
+                                <option value="Other">🏃‍♀️ Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="exerciseDuration">Duration (minutes)</label>
+                            <input type="number" id="exerciseDuration" min="1" max="300" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="exerciseIntensity">Intensity</label>
+                            <select id="exerciseIntensity" required>
+                                <option value="">Select Intensity</option>
+                                <option value="Low">😌 Low</option>
+                                <option value="Moderate">😊 Moderate</option>
+                                <option value="High">😤 High</option>
+                                <option value="Very High">🔥 Very High</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="exerciseNotes">Notes (Optional)</label>
+                            <textarea id="exerciseNotes" rows="3" placeholder="How did you feel? Any achievements?"></textarea>
+                        </div>
+                        <button type="submit" class="btn">📝 Log Exercise</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2>🏃‍♂️ Exercise History</h2>
+                    <div id="exerciseHistory">
+                        <p style="color: #666; text-align: center; padding: 20px;">No exercises logged yet. Start by adding your first workout!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nutrition Tab -->
+        <div id="nutrition" class="tab-content">
+            <div class="two-column">
+                <div class="card">
+                    <h2>🍽️ Log Meal</h2>
+                    <form id="nutritionForm">
+                        <div class="form-group">
+                            <label for="mealType">Meal Type</label>
+                            <select id="mealType" required>
+                                <option value="">Select Meal Type</option>
+                                <option value="Breakfast">🌅 Breakfast</option>
+                                <option value="Lunch">🌞 Lunch</option>
+                                <option value="Dinner">🌙 Dinner</option>
+                                <option value="Snack">🍿 Snack</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="mealDescription">What did you eat?</label>
+                            <textarea id="mealDescription" rows="3" required placeholder="e.g., Grilled chicken with vegetables, brown rice..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="calories">Estimated Calories (Optional)</label>
+                            <input type="number" id="calories" min="0" max="2000" placeholder="e.g., 450">
+                        </div>
+                        <div class="form-group">
+                            <label for="healthyRating">How healthy was this meal?</label>
+                            <select id="healthyRating" required>
+                                <option value="">Rate your meal</option>
+                                <option value="Very Healthy">🥬 Very Healthy</option>
+                                <option value="Healthy">🥗 Healthy</option>
+                                <option value="Moderate">🍕 Moderate</option>
+                                <option value="Unhealthy">🍔 Unhealthy</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn">🍽️ Log Meal</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2>🥗 Meal History</h2>
+                    <div id="nutritionHistory">
+                        <p style="color: #666; text-align: center; padding: 20px;">No meals logged yet. Track your first meal to get started!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Water Tab -->
+        <div id="water" class="tab-content">
+            <div class="card water-tracker">
+                <h2>💧 Water Intake Tracker</h2>
+                <p>Click on glasses to track your daily water intake</p>
+                
+                <div class="water-glasses" id="waterGlassesContainer">
+                    <!-- Water glasses will be generated by JavaScript -->
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <p><strong>Daily Goal: 8 glasses (2 liters)</strong></p>
+                    <div class="progress-bar" style="max-width: 300px; margin: 10px auto;">
+                        <div class="progress-fill" id="waterProgressBar" style="width: 0%"></div>
+                    </div>
+                    <p style="margin-top: 10px;"><span id="waterCount">0</span> / 8 glasses</p>
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <button class="btn btn-secondary" onclick="resetWater()">🔄 Reset Daily Count</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health Metrics Tab -->
+        <div id="health" class="tab-content">
+            <div class="two-column">
+                <div class="card">
+                    <h2>📊 BMI Calculator</h2>
+                    <form id="bmiForm">
+                        <div class="form-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" step="0.1" min="1" required placeholder="e.g., 70.5">
+                        </div>
+                        <div class="form-group">
+                            <label for="height">Height (cm)</label>
+                            <input type="number" id="height" min="50" max="300" required placeholder="e.g., 175">
+                        </div>
+                        <button type="submit" class="btn">📏 Calculate BMI</button>
+                    </form>
+                    <div id="bmiResult"></div>
+                </div>
+
+                <div class="card">
+                    <h2>❤️ Health Metrics</h2>
+                    <form id="healthForm">
+                        <div class="form-group">
+                            <label for="bloodPressureSys">Blood Pressure - Systolic</label>
+                            <input type="number" id="bloodPressureSys" min="60" max="200" placeholder="e.g., 120">
+                        </div>
+                        <div class="form-group">
+                            <label for="bloodPressureDia">Blood Pressure - Diastolic</label>
+                            <input type="number" id="bloodPressureDia" min="40" max="120" placeholder="e.g., 80">
+                        </div>
+                        <div class="form-group">
+                            <label for="heartRate">Resting Heart Rate (bpm)</label>
+                            <input type="number" id="heartRate" min="40" max="200" placeholder="e.g., 72">
+                        </div>
+                        <div class="form-group">
+                            <label for="sleepHours">Sleep Hours</label>
+                            <input type="number" id="sleepHours" step="0.5" min="0" max="24" placeholder="e.g., 7.5">
+                        </div>
+                        <button type="submit" class="btn">💾 Save Health Data</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health Tips Tab -->
+        <div id="tips" class="tab-content">
+            <div class="card">
+                <h2>💡 Health & Wellness Tips</h2>
+                <ul class="tips-list">
+                    <li><strong>Stay Hydrated:</strong> Aim for at least 8 glasses of water daily. Your body is about 60% water!</li>
+                    <li><strong>Move Regularly:</strong> Even 30 minutes of moderate exercise daily can significantly improve your health.</li>
+                    <li><strong>Eat the Rainbow:</strong> Include colorful fruits and vegetables in your diet for maximum nutrients.</li>
+                    <li><strong>Prioritize Sleep:</strong> Adults need 7-9 hours of quality sleep per night for optimal health.</li>
+                    <li><strong>Manage Stress:</strong> Practice meditation, deep breathing, or yoga to reduce stress levels.</li>
+                    <li><strong>Regular Check-ups:</strong> Don't skip your annual health screenings and doctor visits.</li>
+                    <li><strong>Limit Processed Foods:</strong> Choose whole, unprocessed foods whenever possible.</li>
+                    <li><strong>Practice Mindful Eating:</strong> Eat slowly and pay attention to your hunger cues.</li>
+                    <li><strong>Stay Social:</strong> Maintain strong social connections for better mental health.</li>
+                    <li><strong>Take Breaks:</strong> If you sit for long periods, take a 5-minute break every hour to move around.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="./index.js"></script>
+</body>
+</html>
